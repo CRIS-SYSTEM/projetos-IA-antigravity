@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Calendário Gerado — Escala de Trabalho</title>
+  <meta name="description" content="Visualização do seu calendário de folgas." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://unpkg.com/feather-icons@4.29.0/dist/feather.min.js" defer></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">📅</span>
+        <h1 class="brand-title">Calendário de Folgas</h1>
+      </div>
+      <p class="brand-subtitle">Visualização de resultados</p>
+    </div>
+  </header>
+
+  <main class="app-main">
+
+    <section id="calendar-section" class="calendar-section" aria-label="Calendário de folgas gerado">
+
+      <div class="calendar-header">
+        <div class="employee-info">
+          <p class="employee-name" id="cal-employee-name">—</p>
+          <p class="employee-meta">
+            Escala: <strong id="cal-scale">—</strong>
+            &nbsp;|&nbsp;
+            Início do ciclo: <strong id="cal-cycle-start">—</strong>
+          </p>
+        </div>
+
+        <h2 class="calendar-month-title" id="cal-month-title">—</h2>
+
+        <div class="calendar-actions no-print">
+          <button id="btn-print" class="btn btn--outline">
+            <i data-feather="printer" aria-hidden="true"></i>
+            Exportar PDF
+          </button>
+          <button id="btn-back" class="btn btn--ghost">
+            <i data-feather="arrow-left" aria-hidden="true"></i>
+            Voltar
+          </button>
+        </div>
+      </div>
+
+      <div class="calendar-legend no-print">
+        <span class="legend-item legend-item--work">
+          <span class="legend-dot"></span> Dia de Trabalho
+        </span>
+        <span class="legend-item legend-item--off">
+          <span class="legend-dot"></span> Dia de Folga
+        </span>
+        <span class="legend-item legend-item--today">
+          <span class="legend-dot"></span> Hoje
+        </span>
+        <span class="legend-item legend-item--sunday">
+          <span class="legend-dot"></span> Domingo
+        </span>
+      </div>
+
+      <div class="calendar-grid-wrapper">
+        <div class="calendar-grid" id="calendar-grid" role="grid" aria-label="Grade do calendário">
+          <div class="calendar-weekdays" role="row" id="calendar-weekdays"></div>
+          <div class="calendar-days" role="rowgroup" id="calendar-days"></div>
+        </div>
+      </div>
+
+      <footer class="calendar-footer">
+        <div class="stats-bar">
+          <div class="stat-item">
+            <span class="stat-value" id="stat-work-days">—</span>
+            <span class="stat-label">Dias de Trabalho</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-value" id="stat-off-days">—</span>
+            <span class="stat-label">Dias de Folga</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-value" id="stat-total-days">—</span>
+            <span class="stat-label">Total de Dias</span>
+          </div>
+        </div>
+
+        <div class="notes-block" id="notes-block" hidden>
+          <strong class="notes-label">Observações:</strong>
+          <p id="cal-notes" class="notes-text"></p>
+        </div>
+
+        <p class="print-footer">
+          Gerado em <span id="generation-date"></span> &mdash; Sistema de Calendário de Folgas
+        </p>
+      </footer>
+
+    </section>
+
+  </main>
+
+  <footer class="app-footer no-print">
+    <p>Calendário de Folgas &mdash; Processamento 100% local, sem envio de dados.</p>
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

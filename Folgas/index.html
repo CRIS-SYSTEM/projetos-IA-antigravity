@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO: título descritivo e meta-description -->
+  <title>Calendário de Folgas — Escala de Trabalho</title>
+  <meta name="description" content="Gerador de calendário de folgas baseado na escala de trabalho AxB. Visualize e exporte suas folgas mensais em PDF." />
+
+  <!-- Tipografia moderna sem serifa via Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Ícones SVG inline via Feather Icons CDN -->
+  <script src="https://unpkg.com/feather-icons@4.29.0/dist/feather.min.js" defer></script>
+
+  <!-- Folha de estilos principal -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ============================================================
+       CABEÇALHO PRINCIPAL
+       Aparece tanto na tela quanto na impressão
+  ============================================================ -->
+  <header class="app-header">
+    <div class="header-inner">
+      <!-- Logomarca / nome do sistema -->
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">📅</span>
+        <h1 class="brand-title">Calendário de Folgas</h1>
+      </div>
+      <!-- Subtítulo institucional -->
+      <p class="brand-subtitle">Gerador de escala AxB &mdash; Visualize e exporte</p>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       CONTEÚDO PRINCIPAL
+  ============================================================ -->
+  <main class="app-main">
+
+    <!-- ----------------------------------------------------------
+         SEÇÃO: FORMULÁRIO DE ENTRADA
+         Ocultada na impressão via @media print
+    ---------------------------------------------------------- -->
+    <section class="form-section no-print" aria-label="Dados do funcionário">
+      <div class="card">
+
+        <!-- Título da seção -->
+        <div class="card-header">
+          <h2 class="card-title">
+            <i data-feather="user" class="card-title-icon"></i>
+            Dados do Funcionário
+          </h2>
+          <p class="card-description">
+            Preencha os campos abaixo para gerar o calendário de folgas.
+          </p>
+        </div>
+
+        <!-- Formulário principal — ação e method são omitidos pois o processamento é 100% client-side -->
+        <form id="schedule-form" class="form-grid" novalidate>
+
+          <!-- Campo: Nome do funcionário -->
+          <div class="form-group">
+            <label class="form-label" for="input-name">
+              Nome do Funcionário
+              <span class="required-badge" aria-label="campo obrigatório">*</span>
+            </label>
+            <input
+              id="input-name"
+              type="text"
+              class="form-input"
+              placeholder="Ex.: João Silva"
+              autocomplete="name"
+              required
+            />
+            <span class="form-hint">Nome completo para exibição no calendário.</span>
+          </div>
+
+          <!-- Campo: Escala de trabalho -->
+          <div class="form-group">
+            <label class="form-label" for="input-scale">
+              Escala de Trabalho (AxB)
+              <span class="required-badge" aria-label="campo obrigatório">*</span>
+            </label>
+            <input
+              id="input-scale"
+              type="text"
+              class="form-input"
+              placeholder="Ex.: 12x36, 6x1, 5x2"
+              maxlength="10"
+              required
+            />
+            <span class="form-hint">
+              Formato: dias de trabalho × dias de folga.
+              Ex.: <strong>12x36</strong> = 12h trabalhando + 36h de folga.
+            </span>
+          </div>
+
+          <!-- Campo: Data de início do ciclo -->
+          <div class="form-group">
+            <label class="form-label" for="input-start-date">
+              Data de Início do Ciclo
+              <span class="required-badge" aria-label="campo obrigatório">*</span>
+            </label>
+            <input
+              id="input-start-date"
+              type="date"
+              class="form-input"
+              required
+            />
+            <span class="form-hint">Dia em que o primeiro período de trabalho da escala começou.</span>
+          </div>
+
+          <!-- Campo: Mês de referência para o calendário -->
+          <div class="form-group">
+            <label class="form-label" for="input-reference-month">
+              Mês de Referência
+              <span class="required-badge" aria-label="campo obrigatório">*</span>
+            </label>
+            <input
+              id="input-reference-month"
+              type="month"
+              class="form-input"
+              required
+            />
+            <span class="form-hint">Mês para o qual o calendário de folgas será gerado.</span>
+          </div>
+
+          <!-- Campo: Observações (ocupa linha inteira) -->
+          <div class="form-group form-group--full">
+            <label class="form-label" for="input-notes">
+              Observações
+            </label>
+            <textarea
+              id="input-notes"
+              class="form-input form-textarea"
+              placeholder="Ex.: Plantão extra no dia 15, feriado..."
+              rows="3"
+            ></textarea>
+            <span class="form-hint">Anotações adicionais exibidas no rodapé do calendário.</span>
+          </div>
+
+          <!-- Ações do formulário -->
+          <div class="form-actions form-group--full">
+            <!-- Botão principal: gerar calendário -->
+            <button id="btn-generate" type="submit" class="btn btn--primary">
+              <i data-feather="calendar" aria-hidden="true"></i>
+              Gerar Calendário
+            </button>
+
+            <!-- Botão secundário: limpar formulário -->
+            <button id="btn-clear" type="button" class="btn btn--ghost">
+              <i data-feather="trash-2" aria-hidden="true"></i>
+              Limpar
+            </button>
+          </div>
+
+        </form>
+
+        <!-- Mensagem de erro de validação (controlada via JS) -->
+        <div id="form-error" class="form-error" role="alert" aria-live="polite" hidden>
+          <i data-feather="alert-circle" aria-hidden="true"></i>
+          <span id="form-error-message"></span>
+        </div>
+
+      </div><!-- /.card -->
+    </section>
+
+
+  </main>
+  <!-- Fim: main -->
+
+  <!-- ============================================================
+       RODAPÉ DA APLICAÇÃO (oculto na impressão)
+  ============================================================ -->
+  <footer class="app-footer no-print">
+    <p>Calendário de Folgas &mdash; Processamento 100% local, sem envio de dados.</p>
+  </footer>
+
+  <!-- Script principal — carregado ao final do body para garantir que o DOM esteja pronto -->
+  <script src="script.js"></script>
+
+</body>
+</html>

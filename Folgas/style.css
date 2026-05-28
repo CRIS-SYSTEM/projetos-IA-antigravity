@@ -1,0 +1,752 @@
+/* ==========================================================================
+   SISTEMA DE DESIGN E VARIÁVEIS (Estilo Premium/Apple)
+   ========================================================================== */
+:root {
+  /* Cores Neutras e Escalas de Cinza */
+  --color-bg-base: #f5f5f7;      /* Fundo cinza claro clássico da Apple */
+  --color-bg-surface: #ffffff;   /* Fundo dos cartões e elementos em destaque */
+  --color-text-primary: #1d1d1f; /* Texto principal quase preto para leitura confortável */
+  --color-text-secondary: #86868b; /* Texto secundário cinza para metadados/dicas */
+  --color-border: #e8e8ed;       /* Bordas finas e sutis */
+  
+  /* Cores Temáticas (Vermelho Premium/Apple e Tons Funcionais) */
+  --color-primary: #ff3b30;      /* Vermelho clássico da Apple para destaques e botões */
+  --color-primary-hover: #d70015;/* Vermelho ligeiramente mais escuro para hover */
+  --color-primary-light: #ffe5e5;/* Fundo vermelho suave para estados selecionados/hoje */
+  
+  /* Cores do Calendário */
+  --color-calendar-bg: #f4fafe;  /* Fundo azul claro para a grade do calendário */
+  --color-sunday-bg: #fff0f0;    /* Fundo vermelho sutil para domingos */
+  --color-sunday-text: #ff3b30;  /* Texto vermelho para domingos */
+  
+  /* Cores de status */
+  --color-work: #e3e3e8;         /* Cinza suave para representar dias de trabalho */
+  --color-work-text: #1d1d1f;
+  --color-off: #e1f5fe;          /* Azul suave pastel para representar dias de folga */
+  --color-off-text: #0288d1;
+  --color-success-bg: #e2f6ed;   /* Verde suave para indicações positivas */
+  --color-success: #1d9d5c;
+  --color-error-bg: #fff0f0;     /* Vermelho suave para alertas de validação */
+  --color-error: #ff3b30;
+  
+  /* Tipografia */
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  
+  /* Bordas e Sombras (Premium Apple) */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.12);
+  
+  /* Transições */
+  --transition-fast: 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --transition-normal: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Reset Básico de CSS para Consistência entre Navegadores */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--color-bg-base);
+  color: var(--color-text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==========================================================================
+   LAYOUT GERAL
+   ========================================================================== */
+.app-header {
+  background-color: var(--color-bg-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: 24px 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow-sm);
+}
+
+.header-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-icon {
+  font-size: 24px;
+}
+
+.brand-title {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.brand-subtitle {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+.app-main {
+  max-width: 900px;
+  margin: 32px auto;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.app-footer {
+  max-width: 900px;
+  margin: 0 auto 32px auto;
+  padding: 0 16px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+/* ==========================================================================
+   COMPONENTES: CARTÕES E FORMULÁRIOS
+   ========================================================================== */
+.card {
+  background-color: var(--color-bg-surface);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--color-border);
+  transition: box-shadow var(--transition-normal);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+.card-header {
+  margin-bottom: 24px;
+}
+
+.card-title {
+  font-size: 20px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.card-title-icon {
+  width: 22px;
+  height: 22px;
+  color: var(--color-primary);
+}
+
+.card-description {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+/* Dispositivos móveis ocupam coluna única */
+@media (max-width: 600px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group--full {
+  grid-column: 1 / -1;
+}
+
+.form-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.required-badge {
+  color: var(--color-error);
+  font-weight: 600;
+}
+
+.form-input {
+  font-family: inherit;
+  font-size: 15px;
+  padding: 12px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-base);
+  color: var(--color-text-primary);
+  transition: all var(--transition-fast);
+  outline: none;
+}
+
+.form-input::placeholder {
+  color: var(--color-text-secondary);
+}
+
+.form-input:focus {
+  border-color: var(--color-primary);
+  background-color: var(--color-bg-surface);
+  box-shadow: 0 0 0 4px var(--color-primary-light);
+}
+
+.form-textarea {
+  resize: vertical;
+}
+
+.form-hint {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  line-height: 1.4;
+}
+
+/* Mensagens de erro do formulário */
+.form-error {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-error-bg);
+  color: var(--color-error);
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid rgba(255, 59, 48, 0.1);
+}
+
+.form-error svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   BOTÕES E INTERAÇÕES
+   ========================================================================== */
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.btn {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: var(--radius-sm);
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all var(--transition-fast);
+}
+
+.btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.btn--primary {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.btn--primary:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.btn--primary:active {
+  transform: scale(0.98);
+}
+
+.btn--outline {
+  background-color: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-primary);
+}
+
+.btn--outline:hover {
+  background-color: var(--color-bg-base);
+  border-color: var(--color-text-secondary);
+}
+
+.btn--ghost {
+  background-color: transparent;
+  color: var(--color-text-secondary);
+}
+
+.btn--ghost:hover {
+  background-color: var(--color-bg-base);
+  color: var(--color-text-primary);
+}
+
+/* ==========================================================================
+   SEÇÃO: CALENDÁRIO
+   ========================================================================== */
+.calendar-section {
+  background-color: var(--color-bg-surface);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--color-border);
+  animation: fadeIn var(--transition-normal);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 20px;
+}
+
+.employee-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.employee-name {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.employee-meta {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.calendar-month-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-transform: capitalize;
+}
+
+.calendar-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Legendas do calendário */
+.calendar-legend {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+}
+
+.legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.legend-item--work .legend-dot {
+  background-color: var(--color-work);
+}
+
+.legend-item--off .legend-dot {
+  background-color: var(--color-off);
+  border: 1px solid rgba(2, 136, 209, 0.2);
+}
+
+.legend-item--today .legend-dot {
+  background-color: var(--color-primary-light);
+  border: 2px solid var(--color-primary);
+}
+
+.legend-item--sunday .legend-dot {
+  background-color: var(--color-sunday-bg);
+  border: 1px solid var(--color-sunday-text);
+}
+
+/* Grade do Calendário */
+.calendar-grid-wrapper {
+  overflow-x: auto; /* Garante rolagem em telas muito pequenas para evitar quebra de layout */
+  margin-bottom: 24px;
+}
+
+.calendar-grid {
+  min-width: 600px; /* Mantém largura mínima legível para formato calendário */
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--color-calendar-bg);
+}
+
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  background-color: var(--color-bg-base);
+  border-bottom: 1px solid var(--color-border);
+  text-align: center;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.calendar-weekday {
+  padding: 12px 8px;
+  color: var(--color-text-secondary);
+}
+
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+/* Célula do dia individual */
+.calendar-day {
+  min-height: 90px;
+  padding: 8px;
+  border-right: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  transition: background-color var(--transition-fast);
+}
+
+/* Remove borda direita nas últimas colunas para evitar linhas duplas */
+.calendar-day:nth-child(7n) {
+  border-right: none;
+}
+
+/* Remove borda inferior na última linha */
+.calendar-day:nth-last-child(-n+7) {
+  border-bottom: none;
+}
+
+/* Dias vazios fora do mês */
+.calendar-day--empty {
+  background-color: #fafafa;
+}
+
+/* Número do dia */
+.calendar-day-number {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+/* Indicador de dia útil na escala */
+.calendar-day--work {
+  background-color: var(--color-work);
+}
+
+.calendar-day--work .calendar-day-badge {
+  background-color: rgba(29, 29, 31, 0.08);
+  color: var(--color-text-primary);
+}
+
+/* Indicador de dia de folga na escala */
+.calendar-day--off {
+  background-color: var(--color-off);
+}
+
+.calendar-day--off .calendar-day-number {
+  color: var(--color-off-text);
+}
+
+.calendar-day--off .calendar-day-badge {
+  background-color: rgba(2, 136, 209, 0.1);
+  color: var(--color-off-text);
+  font-weight: 600;
+}
+
+/* Destaque para o dia de hoje */
+.calendar-day--today .calendar-day-number {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+/* Destaque para domingo */
+.calendar-day--sunday {
+  background-color: var(--color-sunday-bg) !important;
+}
+
+.calendar-day--sunday .calendar-day-number {
+  color: var(--color-sunday-text) !important;
+}
+
+.calendar-day--sunday .calendar-day-badge {
+  background-color: rgba(255, 59, 48, 0.08) !important;
+  color: var(--color-sunday-text) !important;
+  font-weight: 600;
+}
+
+/* Selo de status escrito (Trabalho/Folga) dentro da célula do dia */
+.calendar-day-badge {
+  font-size: 10px;
+  padding: 4px 6px;
+  border-radius: 4px;
+  text-align: center;
+  align-self: flex-start;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ==========================================================================
+   RODAPÉ DO CALENDÁRIO (Estatísticas e Observações)
+   ========================================================================== */
+.calendar-footer {
+  border-top: 1px solid var(--color-border);
+  padding-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Barra de estatísticas resumidas */
+.stats-bar {
+  display: flex;
+  justify-content: space-around;
+  background-color: var(--color-bg-base);
+  border-radius: var(--radius-md);
+  padding: 16px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+}
+
+.stat-value {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.stat-divider {
+  width: 1px;
+  background-color: var(--color-border);
+  margin: 0 10px;
+}
+
+/* Bloco de notas extras */
+.notes-block {
+  background-color: #fafafa;
+  border-left: 4px solid var(--color-primary);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 12px 16px;
+}
+
+.notes-label {
+  font-size: 13px;
+  color: var(--color-text-primary);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.notes-text {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  white-space: pre-line; /* Preserva quebras de linha do usuário */
+}
+
+/* Mensagem impressa no rodapé */
+.print-footer {
+  display: none; /* Oculta na visualização web */
+  text-align: center;
+  font-size: 11px;
+  color: var(--color-text-secondary);
+  border-top: 1px dashed var(--color-border);
+  padding-top: 12px;
+  margin-top: 12px;
+}
+
+/* ==========================================================================
+   REGRAS DE IMPRESSÃO (@media print)
+   ========================================================================== */
+@media print {
+  /* Configuração básica de página */
+  @page {
+    size: A4 portrait;
+    margin: 15mm;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #000000;
+    font-size: 12pt;
+  }
+
+  /* Oculta formulários, cabeçalhos do app, botões de ação e legenda na impressão */
+  .no-print,
+  .app-header,
+  .app-footer {
+    display: none !important;
+  }
+
+  /* Remove margens e sombras externas para melhor layout de papel */
+  .app-main {
+    margin: 0;
+    padding: 0;
+    max-width: 100%;
+  }
+
+  .calendar-section {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    background-color: transparent !important;
+  }
+
+  /* Ajusta o cabeçalho do calendário impresso */
+  .calendar-header {
+    border-bottom: 2px solid #000000;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+  }
+
+  .calendar-month-title {
+    font-size: 20pt;
+    color: #000000;
+  }
+
+  /* Garante o formato estático e perfeito do calendário */
+  .calendar-grid-wrapper {
+    overflow: visible !important;
+  }
+
+  .calendar-grid {
+    min-width: 100% !important;
+    border: 1px solid #000000 !important;
+    page-break-inside: avoid;
+  }
+
+  .calendar-weekdays {
+    border-bottom: 1px solid #000000 !important;
+    background-color: #f0f0f0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .calendar-weekday {
+    color: #000000 !important;
+    font-weight: bold;
+    padding: 8px !important;
+  }
+
+  .calendar-day {
+    min-height: 85px !important;
+    border-right: 1px solid #000000 !important;
+    border-bottom: 1px solid #000000 !important;
+    page-break-inside: avoid;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Ajustes de cores para impressão clara (tons cinzas) */
+  .calendar-day--work {
+    background-color: #f2f2f2 !important; /* Cinza claro legível no papel */
+  }
+
+  .calendar-day--off {
+    background-color: #e1f5fe !important; /* Mantém azul suave se for colorida, cinza muito claro se P&B */
+  }
+  
+  .calendar-day--today {
+    border: 2px solid #000000 !important;
+  }
+
+  .calendar-day-badge {
+    border: 1px solid #000000 !important;
+    background-color: transparent !important;
+    color: #000000 !important;
+  }
+
+  /* Estatísticas na impressão */
+  .stats-bar {
+    background-color: #f0f0f0 !important;
+    border: 1px solid #000000;
+    padding: 10px !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .stat-value {
+    color: #000000 !important;
+    font-size: 16pt !important;
+  }
+
+  .stat-divider {
+    background-color: #000000 !important;
+  }
+
+  /* Exibe o rodapé exclusivo da impressão */
+  .print-footer {
+    display: block !important;
+  }
+}
