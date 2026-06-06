@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EcoRota Residencial — Coleta de Lixo Eletrônico</title>
+  <meta name="description" content="Agende a coleta domiciliar de lixo eletrônico e proteja sua saúde e o meio ambiente."/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { inter: ['Inter', 'sans-serif'] },
+          colors: {
+            emerald: { 50:'#ecfdf5',100:'#d1fae5',200:'#a7f3d0',300:'#6ee7b7',400:'#34d399',500:'#10b981',600:'#059669',700:'#047857',800:'#065f46',900:'#064e3b' },
+            mint: { light:'#f0fdf9', DEFAULT:'#a7f3d0', dark:'#6ee7b7' }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body class="font-inter bg-mint-light text-gray-800 scroll-smooth">
+
+  <!-- CABEÇALHO -->
+  <header id="header" class="fixed top-0 w-full z-50 transition-all duration-300 bg-white/80 backdrop-blur-lg shadow-sm">
+    <div class="max-w-7xl mx-auto flex items-center justify-between px-6 py-3">
+      <a href="#" class="flex items-center gap-2">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 flex items-center justify-center">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        </div>
+        <span class="text-xl font-bold text-emerald-800">Eco<span class="text-emerald-500">Rota</span></span>
+      </a>
+      <nav class="hidden md:flex gap-8 text-sm font-medium text-gray-600">
+        <a href="#sobre" class="hover:text-emerald-600 transition">Sobre</a>
+        <a href="#perigos" class="hover:text-emerald-600 transition">Por que reciclar?</a>
+        <a href="#agendar" class="hover:text-emerald-600 transition">Agendar Coleta</a>
+        <a href="#contato" class="hover:text-emerald-600 transition">Contato</a>
+      </nav>
+      <button id="menuBtn" class="md:hidden text-emerald-700" aria-label="Menu">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+    <!-- Menu Mobile -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t px-6 pb-4 space-y-3">
+      <a href="#sobre" class="block text-gray-600 hover:text-emerald-600">Sobre</a>
+      <a href="#perigos" class="block text-gray-600 hover:text-emerald-600">Por que reciclar?</a>
+      <a href="#agendar" class="block text-gray-600 hover:text-emerald-600">Agendar Coleta</a>
+      <a href="#contato" class="block text-gray-600 hover:text-emerald-600">Contato</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="sobre" class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-emerald-600 via-emerald-500 to-teal-400"></div>
+    <div class="absolute inset-0 opacity-10" style="background-image:url('data:image/svg+xml,%3Csvg width=60 height=60 viewBox=%220 0 60 60%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cg fill=%22none%22 fill-rule=%22evenodd%22%3E%3Cg fill=%22%23fff%22 fill-opacity=%221%22%3E%3Cpath d=%22M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')"></div>
+    <div class="relative max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
+      <div class="text-white space-y-6 fade-up">
+        <span class="inline-block bg-white/20 backdrop-blur rounded-full px-4 py-1 text-sm font-medium">🌱 Projeto Extensionista — Meio Ambiente e Saúde</span>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight">Proteja sua saúde e o meio ambiente.</h1>
+        <p class="text-lg md:text-xl text-emerald-100 max-w-lg">Agende a coleta do seu lixo eletrônico sem sair de casa. Juntos, combatemos a contaminação e a proliferação de vetores.</p>
+        <a href="#agendar" class="inline-flex items-center gap-2 bg-white text-emerald-700 font-bold px-8 py-4 rounded-2xl shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300">
+          Agendar Coleta Grátis
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+      <div class="hidden lg:flex justify-center fade-up" style="animation-delay:.2s">
+        <div class="relative w-80 h-80">
+          <div class="absolute inset-0 bg-white/10 rounded-full animate-pulse-slow"></div>
+          <div class="absolute inset-8 bg-white/15 rounded-full flex items-center justify-center">
+            <svg class="w-32 h-32 text-white/90" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0V12a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 12V5.25"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="absolute bottom-0 left-0 right-0"><svg viewBox="0 0 1440 100" fill="none"><path d="M0 50 C360 100 1080 0 1440 50 L1440 100 L0 100Z" fill="#f0fdf9"/></svg></div>
+  </section>
+
+  <!-- CARDS DE PERIGO -->
+  <section id="perigos" class="py-20 bg-mint-light">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-14 fade-up">
+        <span class="text-emerald-600 font-semibold text-sm uppercase tracking-wider">Por que isso importa?</span>
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-2">Os perigos do descarte incorreto</h2>
+        <p class="text-gray-500 mt-3 max-w-2xl mx-auto">O lixo eletrônico é um dos resíduos que mais cresce no mundo. Descartado de forma errada, ele se torna uma ameaça real à saúde pública.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Card 1 -->
+        <div class="card-hover bg-white rounded-3xl p-8 shadow-md border border-emerald-100 fade-up">
+          <div class="w-14 h-14 rounded-2xl bg-red-50 flex items-center justify-center mb-5">
+            <svg class="w-7 h-7 text-red-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>
+          </div>
+          <h3 class="text-lg font-bold text-gray-900 mb-2">Metais Pesados na Água</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Chumbo, mercúrio e cádmio presentes em eletrônicos contaminam o solo e os lençóis freáticos, causando doenças neurológicas e renais.</p>
+        </div>
+        <!-- Card 2 -->
+        <div class="card-hover bg-white rounded-3xl p-8 shadow-md border border-emerald-100 fade-up" style="animation-delay:.1s">
+          <div class="w-14 h-14 rounded-2xl bg-amber-50 flex items-center justify-center mb-5">
+            <svg class="w-7 h-7 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 12.75c1.148 0 2.278.08 3.383.237 1.037.146 1.866.966 1.866 2.013 0 3.728-2.35 6.75-5.25 6.75S6.75 18.728 6.75 15c0-1.046.83-1.867 1.866-2.013A24.204 24.204 0 0112 12.75zm0 0c2.883 0 5.647.508 8.207 1.44a23.91 23.91 0 01-1.152-6.135 3.082 3.082 0 00-2.633-2.956 24.401 24.401 0 00-8.844 0A3.082 3.082 0 004.945 8.055a23.91 23.91 0 01-1.152 6.135A23.93 23.93 0 0112 12.75zM2.695 16.126c.866 1.5 3.032 1.5 3.898 0"/></svg>
+          </div>
+          <h3 class="text-lg font-bold text-gray-900 mb-2">Proliferação de Vetores</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">Eletrônicos descartados em terrenos acumulam água parada, servindo de criadouro para Aedes aegypti (dengue) e abrigo para escorpiões.</p>
+        </div>
+        <!-- Card 3 -->
+        <div class="card-hover bg-white rounded-3xl p-8 shadow-md border border-emerald-100 fade-up" style="animation-delay:.2s">
+          <div class="w-14 h-14 rounded-2xl bg-emerald-50 flex items-center justify-center mb-5">
+            <svg class="w-7 h-7 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/></svg>
+          </div>
+          <h3 class="text-lg font-bold text-gray-900 mb-2">Logística Reversa</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">A solução: coletamos na sua porta e encaminhamos ao Ecoponto parceiro (Magazine Luiza), garantindo reciclagem segura e certificada.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMULÁRIO DE AGENDAMENTO -->
+  <section id="agendar" class="py-20 bg-gradient-to-b from-mint-light to-emerald-50">
+    <div class="max-w-3xl mx-auto px-6">
+      <div class="text-center mb-10 fade-up">
+        <span class="text-emerald-600 font-semibold text-sm uppercase tracking-wider">Rápido e gratuito</span>
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mt-2">Agende sua Coleta</h2>
+        <p class="text-gray-500 mt-3">Preencha o formulário abaixo e nossa equipe irá até você.</p>
+      </div>
+      <form id="formColeta" class="bg-white rounded-3xl shadow-xl p-8 md:p-10 space-y-6 border border-emerald-100 fade-up" novalidate>
+        <!-- Nome -->
+        <div>
+          <label for="nome" class="block text-sm font-semibold text-gray-700 mb-1">Nome Completo *</label>
+          <input type="text" id="nome" placeholder="Seu nome completo" required class="field-input w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition"/>
+        </div>
+        <!-- Telefone e Bairro -->
+        <div class="grid md:grid-cols-2 gap-6">
+          <div>
+            <label for="telefone" class="block text-sm font-semibold text-gray-700 mb-1">Telefone *</label>
+            <input type="tel" id="telefone" placeholder="(00) 00000-0000" required class="field-input w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition"/>
+          </div>
+          <div>
+            <label for="bairro" class="block text-sm font-semibold text-gray-700 mb-1">Bairro *</label>
+            <input type="text" id="bairro" placeholder="Seu bairro" required class="field-input w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition"/>
+          </div>
+        </div>
+        <!-- Endereço -->
+        <div>
+          <label for="endereco" class="block text-sm font-semibold text-gray-700 mb-1">Endereço Completo *</label>
+          <input type="text" id="endereco" placeholder="Rua, número, complemento" required class="field-input w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition"/>
+        </div>
+        <!-- Tipo de lixo -->
+        <div>
+          <label class="block text-sm font-semibold text-gray-700 mb-2">Tipo de Lixo Eletrônico *</label>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="check-label flex items-center gap-2 p-3 rounded-xl border border-gray-200 cursor-pointer hover:border-emerald-400 transition">
+              <input type="checkbox" name="tipoLixo" value="Pilhas/Baterias" class="accent-emerald-600 w-4 h-4"/> <span class="text-sm">Pilhas / Baterias</span>
+            </label>
+            <label class="check-label flex items-center gap-2 p-3 rounded-xl border border-gray-200 cursor-pointer hover:border-emerald-400 transition">
+              <input type="checkbox" name="tipoLixo" value="Celulares/Tablets" class="accent-emerald-600 w-4 h-4"/> <span class="text-sm">Celulares / Tablets</span>
+            </label>
+            <label class="check-label flex items-center gap-2 p-3 rounded-xl border border-gray-200 cursor-pointer hover:border-emerald-400 transition">
+              <input type="checkbox" name="tipoLixo" value="Eletrodomésticos Pequenos" class="accent-emerald-600 w-4 h-4"/> <span class="text-sm">Eletrodomésticos Peq.</span>
+            </label>
+            <label class="check-label flex items-center gap-2 p-3 rounded-xl border border-gray-200 cursor-pointer hover:border-emerald-400 transition">
+              <input type="checkbox" name="tipoLixo" value="Computadores/Periféricos" class="accent-emerald-600 w-4 h-4"/> <span class="text-sm">Computadores / Periféricos</span>
+            </label>
+          </div>
+        </div>
+        <!-- Quantidade, Data e Período -->
+        <div class="grid md:grid-cols-3 gap-6">
+          <div>
+            <label for="quantidade" class="block text-sm font-semibold text-gray-700 mb-1">Qtd. Estimada *</label>
+            <input type="number" id="quantidade" min="1" max="100" placeholder="Ex: 3" required class="field-input w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition"/>
+          </div>
+          <div>
+            <label for="data" class="block text-sm font-semibold text-gray-700 mb-1">Data Desejada *</label>
+            <input type="date" id="data" required class="field-input w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition"/>
+          </div>
+          <div>
+            <label for="periodo" class="block text-sm font-semibold text-gray-700 mb-1">Período *</label>
+            <select id="periodo" required class="field-input w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 outline-none transition bg-white">
+              <option value="">Selecione</option>
+              <option value="Manhã">Manhã (8h–12h)</option>
+              <option value="Tarde">Tarde (13h–17h)</option>
+            </select>
+          </div>
+        </div>
+        <!-- Botão -->
+        <button type="submit" id="btnSubmit" class="w-full bg-gradient-to-r from-emerald-600 to-teal-500 text-white font-bold py-4 rounded-2xl shadow-lg hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Confirmar Agendamento
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- RODAPÉ -->
+  <footer id="contato" class="bg-emerald-900 text-emerald-200 py-12">
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-8">
+      <div>
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-9 h-9 rounded-lg bg-emerald-700 flex items-center justify-center">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          </div>
+          <span class="text-lg font-bold text-white">EcoRota Residencial</span>
+        </div>
+        <p class="text-sm text-emerald-300">Projeto Extensionista — Itinerário de Meio Ambiente e Saúde. Universidade comprometida com a comunidade.</p>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white mb-3">Ecoponto Parceiro</h4>
+        <p class="text-sm">📦 Magazine Luiza — Programa de Logística Reversa</p>
+        <p class="text-sm mt-1">Os resíduos coletados são encaminhados para reciclagem certificada.</p>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white mb-3">Contato</h4>
+        <p class="text-sm">📧 ecorota@universidade.edu.br</p>
+        <p class="text-sm">📞 (00) 0000-0000</p>
+        <p class="text-sm mt-2">🏫 Universidade — Campus Sede</p>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-6 mt-8 pt-6 border-t border-emerald-800 text-center text-xs text-emerald-400">
+      © 2026 EcoRota Residencial. Projeto sem fins lucrativos para fins acadêmicos e de extensão comunitária.
+    </div>
+  </footer>
+
+  <!-- MODAL DE SUCESSO -->
+  <div id="modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-8 text-center transform scale-95 opacity-0 transition-all duration-300" id="modalContent">
+      <div class="w-20 h-20 mx-auto mb-5 rounded-full bg-emerald-100 flex items-center justify-center">
+        <svg class="w-10 h-10 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      </div>
+      <h3 class="text-2xl font-bold text-gray-900 mb-2">Agendamento Confirmado!</h3>
+      <p class="text-gray-500 mb-4">Obrigado por apoiar a saúde pública e o meio ambiente.</p>
+      <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 mb-6">
+        <p class="text-xs text-emerald-600 font-semibold uppercase tracking-wider mb-1">Código de Protocolo</p>
+        <p id="codigoProtocolo" class="text-2xl font-bold text-emerald-700 tracking-widest">ECR-000000</p>
+      </div>
+      <p class="text-xs text-gray-400 mb-5">Guarde este código. Nossa equipe entrará em contato para confirmar.</p>
+      <button id="btnFechar" class="bg-emerald-600 text-white font-semibold px-8 py-3 rounded-xl hover:bg-emerald-700 transition">Fechar</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

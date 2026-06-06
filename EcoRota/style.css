@@ -1,0 +1,77 @@
+/* Estilos personalizados para o EcoRota Residencial */
+
+/* Configuração do comportamento de rolagem suave da página */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Animação suave de pulsação para o círculo de fundo do Hero Section */
+@keyframes pulse-slow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.15;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.25;
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 8s ease-in-out infinite;
+}
+
+/* Animação de entrada suave para cima (fade-in up) ao carregar a página */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Efeito de hover suave para os cards informativos */
+.card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  border-color: #34d399; /* emerald-400 */
+}
+
+/* Estilo para inputs de formulário com foco elegante */
+.field-input {
+  transition: all 0.2s ease;
+}
+
+.field-input:focus {
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15); /* emerald-500 com transparência */
+  border-color: #10b981; /* emerald-500 */
+}
+
+/* Estilo interativo para os rótulos de checkbox quando selecionados */
+.check-label {
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.check-label:has(input:checked) {
+  border-color: #10b981; /* emerald-500 */
+  background-color: #ecfdf5; /* emerald-50 */
+  color: #065f46; /* emerald-800 */
+}
+
+/* Ajuste no foco para acessibilidade visual nos checkboxes */
+.check-label input:focus-visible {
+  outline: 2px solid #10b981;
+  outline-offset: 2px;
+}
