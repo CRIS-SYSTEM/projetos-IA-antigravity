@@ -8,11 +8,11 @@ Hub de aplicações web, jogos e experimentos desenvolvidos integralmente por me
 
 ## 🚀 Aplicações Web (Testar Online)
 
-| Projeto | Descrição | Testar Agora | Código-Fonte |
+| Projeto | Descrição |  Código-Fonte |
 | :--- | :--- | :--- | :--- |
-| **♻️ EcoRota** | Plataforma residencial para gestão e agendamento de coleta de lixo eletrônico | [https://github.io](https://cris-system.github.io/projetos-IA-antigravity/EcoRota/) | [Ver Pasta](./EcoRota) |
-| **📅 Calendário de Folgas** | Gerador interativo de escalas de trabalho (`AxB`, `12x36`) com exportação em PDF | https://cris-system.github.io/projetos-IA-antigravity/Folgas/ | [Ver Pasta](./Folgas) |
-| **✅ TaskFlow To-Do** | Gerenciador de tarefas e produtividade com fluxo de autenticação | [https://github.io](https://cris-system.github.io/projetos-IA-antigravity/to-do-app/) | [Ver Pasta](./to-do-app) |
+| **♻️ EcoRota** | Plataforma residencial para gestão e agendamento de coleta de lixo eletrônico | [Ver Pasta](./EcoRota) |
+| **📅 Calendário de Folgas** | Gerador interativo de escalas de trabalho (`AxB`, `12x36`) com exportação em PDF  [Ver Pasta](./Folgas) |
+| **✅ TaskFlow To-Do** | Gerenciador de tarefas e produtividade com fluxo de autenticação | [Ver Pasta](./to-do-app) |
 
 ---
 
