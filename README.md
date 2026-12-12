@@ -2,7 +2,7 @@
 
 Hub de aplicações web e experimentos desenvolvidos integralmente por meio de **engenharia de prompt na plataforma Antigravity**, explorando lógica de programação, fluxos de agentes e design de interfaces.
 
-🌐 **Portal Principal (Vitrine Online):** [https://github.io](https://cris-system.github.io/projetos-IA-antigravity/)
+🌐 **Portal Principal (Vitrine Online):** (https://cris-system.github.io/projetos-IA-antigravity/)
 
 ---
 
