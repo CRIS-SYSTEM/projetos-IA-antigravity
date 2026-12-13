@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asteroid Blaster — Atari Arcade</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0a0a0f;
+      color: #e2e8f0;
+      font-family: 'Courier New', Courier, monospace;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+    .score-header {
+      width: 100%;
+      max-width: 700px;
+      background: #111827;
+      border: 2px solid #334155;
+      border-bottom: none;
+      border-radius: 8px 8px 0 0;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.05rem;
+      font-weight: bold;
+    }
+    .score-stats {
+      display: flex;
+      gap: 20px;
+    }
+    .stat-highlight { color: #facc15; }
+    .stat-level { color: #38bdf8; }
+    .back-link {
+      color: #38bdf8;
+      text-decoration: none;
+      font-size: 0.85rem;
+      border: 1px solid #38bdf8;
+      padding: 5px 10px;
+      border-radius: 6px;
+      transition: 0.2s;
+    }
+    .back-link:hover { background: #38bdf8; color: #0a0a0f; }
+    canvas {
+      background: #000000;
+      border: 2px solid #334155;
+      border-radius: 0 0 8px 8px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      max-width: 100%;
+    }
+    .controls {
+      margin-top: 12px;
+      color: #94a3b8;
+      font-size: 0.85rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="score-header">
+    <a class="back-link" href="../">← Portal</a>
+    <div class="score-stats">
+      <span>SCORE: <span id="score" class="stat-highlight">0</span></span>
+      <span>NÍVEL: <span id="level" class="stat-level">1</span></span>
+      <span>VIDAS: <span id="lives">3</span></span>
+    </div>
+  </div>
+
+  <canvas id="gameCanvas" width="700" height="500"></canvas>
+
+  <div class="controls">
+    <strong>Setas Esquerda / Direita</strong> (ou A / D) para mover • <strong>Espaço</strong> para atirar • <strong>Enter</strong> para reiniciar
+  </div>
+
+  <script>
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const scoreEl = document.getElementById('score');
+    const levelEl = document.getElementById('level');
+    const livesEl = document.getElementById('lives');
+
+    let score = 0;
+    let level = 1;
+    let lives = 3;
+    let gameOver = false;
+    let keys = {};
+    let frameCount = 0;
+
+    const ship = {
+      x: canvas.width / 2,
+      y: canvas.height - 45,
+      width: 34,
+      height: 28,
+      speed: 6,
+      invulnerable: 0
+    };
+
+    let bullets = [];
+    let asteroids = [];
+    let stars = [];
+
+    // Estrelas de fundo descendo para dar sensação de velocidade
+    for (let i = 0; i < 45; i++) {
+      stars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 2 + 1,
+        speed: Math.random() * 1.5 + 0.5
+      });
+    }
+
+    function createAsteroid() {
+      const r = 16 + Math.random() * 22;
+      const x = r + Math.random() * (canvas.width - r * 2);
+      const y = -r;
+      // Velocidade base aumenta gradualmente com a pontuação
+      const speedMultiplier = 1 + (score / 400);
+      const vy = (1.6 + Math.random() * 1.6) * speedMultiplier;
+
+      const vertices = [];
+      const sides = 8;
+      for (let i = 0; i < sides; i++) {
+        vertices.push(0.75 + Math.random() * 0.4);
+      }
+
+      asteroids.push({ x, y, r, vy, vertices });
+    }
+
+    function resetGame() {
+      score = 0;
+      level = 1;
+      lives = 3;
+      gameOver = false;
+      frameCount = 0;
+      ship.x = canvas.width / 2;
+      ship.invulnerable = 90;
+      bullets = [];
+      asteroids = [];
+      scoreEl.textContent = score;
+      levelEl.textContent = level;
+      livesEl.textContent = lives;
+    }
+
+    document.addEventListener('keydown', (e) => {
+      keys[e.code] = true;
+      if (e.code === 'Space' && !gameOver) {
+        e.preventDefault();
+        // Limita rajada para manter estilo arcade
+        if (bullets.length < 6) {
+          bullets.push({
+            x: ship.x,
+            y: ship.y - ship.height / 2,
+            vy: -9
+          });
+        }
+      }
+      if (e.code === 'Enter' && gameOver) {
+        resetGame();
+      }
+    });
+
+    document.addEventListener('keyup', (e) => {
+      keys[e.code] = false;
+    });
+
+    function update() {
+      if (gameOver) return;
+      frameCount++;
+
+      // Atualiza nível e velocidade gradualmente
+      level = 1 + Math.floor(score / 250);
+      levelEl.textContent = level;
+
+      // Estrelas de fundo aceleram levemente com o nível
+      const starBoost = 1 + (score / 600);
+      stars.forEach(s => {
+        s.y += s.speed * starBoost;
+        if (s.y > canvas.height) {
+          s.y = 0;
+          s.x = Math.random() * canvas.width;
+        }
+      });
+
+      // Movimento horizontal da nave
+      if ((keys['ArrowLeft'] || keys['KeyA']) && ship.x - ship.width / 2 > 8) {
+        ship.x -= ship.speed;
+      }
+      if ((keys['ArrowRight'] || keys['KeyD']) && ship.x + ship.width / 2 < canvas.width - 8) {
+        ship.x += ship.speed;
+      }
+
+      if (ship.invulnerable > 0) ship.invulnerable--;
+
+      // Frequência de queda dos obstáculos aumenta gradualmente
+      const spawnInterval = Math.max(18, Math.floor(55 - score / 40));
+      if (frameCount % spawnInterval === 0) {
+        createAsteroid();
+      }
+
+      // Atualiza tiros (somente para cima)
+      for (let i = bullets.length - 1; i >= 0; i--) {
+        bullets[i].y += bullets[i].vy;
+        if (bullets[i].y < 0) bullets.splice(i, 1);
+      }
+
+      // Atualiza obstáculos (somente de cima para baixo)
+      for (let i = asteroids.length - 1; i >= 0; i--) {
+        const a = asteroids[i];
+        a.y += a.vy;
+
+        // Colisão tiro -> asteroide
+        let destroyed = false;
+        for (let j = bullets.length - 1; j >= 0; j--) {
+          const b = bullets[j];
+          if (Math.hypot(a.x - b.x, a.y - b.y) < a.r + 4) {
+            bullets.splice(j, 1);
+            asteroids.splice(i, 1);
+            score += a.r > 28 ? 10 : 25;
+            scoreEl.textContent = score;
+            destroyed = true;
+            break;
+          }
+        }
+        if (destroyed) continue;
+
+        // Colisão nave -> asteroide
+        if (ship.invulnerable === 0 && Math.hypot(a.x - ship.x, a.y - ship.y) < a.r + 14) {
+          asteroids.splice(i, 1);
+          lives--;
+          livesEl.textContent = lives;
+          if (lives <= 0) {
+            gameOver = true;
+          } else {
+            ship.invulnerable = 90;
+          }
+          continue;
+        }
+
+        // Remove asteroide que passou da base da tela
+        if (a.y - a.r > canvas.height) {
+          asteroids.splice(i, 1);
+        }
+      }
+    }
+
+    function draw() {
+      ctx.fillStyle = '#000000';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Fundo estrelado
+      ctx.fillStyle = '#475569';
+      stars.forEach(s => ctx.fillRect(s.x, s.y, s.size, s.size));
+
+      // Nave apontando para cima na base
+      if (!gameOver && (ship.invulnerable === 0 || Math.floor(ship.invulnerable / 6) % 2 === 0)) {
+        ctx.strokeStyle = '#38bdf8';
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.15)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(ship.x, ship.y - ship.height / 2);
+        ctx.lineTo(ship.x - ship.width / 2, ship.y + ship.height / 2);
+        ctx.lineTo(ship.x, ship.y + ship.height / 4);
+        ctx.lineTo(ship.x + ship.width / 2, ship.y + ship.height / 2);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      // Tiros
+      ctx.fillStyle = '#facc15';
+      bullets.forEach(b => {
+        ctx.fillRect(b.x - 2, b.y - 8, 4, 12);
+      });
+
+      // Asteroides
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 2;
+      asteroids.forEach(a => {
+        ctx.beginPath();
+        const sides = a.vertices.length;
+        for (let i = 0; i < sides; i++) {
+          const ang = (i / sides) * Math.PI * 2;
+          const rad = a.r * a.vertices[i];
+          const px = a.x + Math.cos(ang) * rad;
+          const py = a.y + Math.sin(ang) * rad;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.stroke();
+      });
+
+      if (gameOver) {
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.8)';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#ef4444';
+        ctx.font = 'bold 36px Courier New';
+        ctx.textAlign = 'center';
+        ctx.fillText('GAME OVER', canvas.width / 2, canvas.height / 2 - 25);
+        ctx.fillStyle = '#facc15';
+        ctx.font = 'bold 20px Courier New';
+        ctx.fillText('SCORE FINAL: ' + score, canvas.width / 2, canvas.height / 2 + 10);
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '16px Courier New';
+        ctx.fillText('Pressione ENTER para jogar novamente', canvas.width / 2, canvas.height / 2 + 45);
+      }
+    }
+
+    function loop() {
+      update();
+      draw();
+      requestAnimationFrame(loop);
+    }
+
+    resetGame();
+    loop();
+  </script>
+</body>
+</html>
