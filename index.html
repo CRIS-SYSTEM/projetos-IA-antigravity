@@ -11,7 +11,10 @@
       --text: #1d1d1f;
       --muted: #6e6e73;
       --primary: #0066cc;
+      --primary-hover: #0052a3;
       --border: #e5e5ea;
+      --tag-bg: #eef2ff;
+      --tag-text: #1d4ed8;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -19,82 +22,207 @@
       background: var(--bg);
       color: var(--text);
       padding: 40px 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
-    .container { max-width: 960px; margin: 0 auto; }
-    header { text-align: center; margin-bottom: 40px; }
-    h1 { font-size: 2rem; margin-bottom: 8px; }
-    p.subtitle { color: var(--muted); font-size: 1.05rem; }
+    .container { max-width: 1020px; margin: 0 auto; width: 100%; }
+    header {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+    .badge-top {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      letter-spacing: 0.3px;
+    }
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 10px;
+    }
+    p.subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 640px;
+      margin: 0 auto 20px auto;
+      line-height: 1.5;
+    }
+    .repo-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+      transition: all 0.2s ease;
+    }
+    .repo-link:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 22px;
     }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .card h2 { font-size: 1.25rem; margin-bottom: 8px; }
-    .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; line-height: 1.4; }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+    }
+    .card-icon {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+    .card h2 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+      line-height: 1.45;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+    .tag {
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
     .btn {
-      display: inline-block;
+      display: block;
       text-align: center;
       background: var(--primary);
       color: #fff;
       text-decoration: none;
-      padding: 10px 16px;
+      padding: 11px 16px;
       border-radius: 10px;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
+      transition: background 0.2s ease;
     }
-    .btn:hover { opacity: 0.9; }
+    .btn:hover { background: var(--primary-hover); }
+    footer {
+      text-align: center;
+      margin-top: 56px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
+      <span class="badge-top">Engenharia de Prompt & Agentes IA</span>
       <h1>🤖 Laboratório de Aplicações — Antigravity</h1>
-      <p class="subtitle">Projetos desenvolvidos via engenharia de prompt e orquestração de agentes</p>
+      <p class="subtitle">
+        Coleção de aplicações web e jogos interativos idealizados, arquitetados e construídos integralmente por meio de prompts na plataforma Antigravity.
+      </p>
+      <a class="repo-link" href="https://github.com" target="_blank" rel="noopener">
+        📂 Ver Código-Fonte no GitHub
+      </a>
     </header>
 
-    <div class="grid">
-      <div class="card">
+    <main class="grid">
+      <article class="card">
         <div>
-          <h2>♻️ EcoRota</h2>
-          <p>Plataforma residencial para gestão e agendamento de coleta de lixo eletrônico.</p>
+          <div class="card-icon">♻️</div>
+          <h2>EcoRota</h2>
+          <p>Plataforma residencial para gestão, pontos de descarte e agendamento de coleta de lixo eletrônico.</p>
+          <div class="tags">
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">JavaScript</span>
+          </div>
         </div>
         <a class="btn" href="./EcoRota/">Abrir Aplicação</a>
-      </div>
+      </article>
 
-      <div class="card">
+      <article class="card">
         <div>
-          <h2>📅 Calendário de Folgas</h2>
-          <p>Gerador interativo de escalas de trabalho (AxB, 12x36) com exportação em PDF.</p>
+          <div class="card-icon">📅</div>
+          <h2>Calendário de Folgas</h2>
+          <p>Gerador automático de escalas de trabalho (AxB, 12x36, 24x72) com estatísticas e exportação em PDF.</p>
+          <div class="tags">
+            <span class="tag">POO</span>
+            <span class="tag">LocalStorage</span>
+            <span class="tag">Print CSS</span>
+          </div>
         </div>
         <a class="btn" href="./Folgas/">Abrir Aplicação</a>
-      </div>
+      </article>
 
-      <div class="card">
+      <article class="card">
         <div>
-          <h2>✅ TaskFlow To-Do</h2>
-          <p>Gerenciador de tarefas e produtividade com fluxo de autenticação.</p>
+          <div class="card-icon">✅</div>
+          <h2>TaskFlow To-Do</h2>
+          <p>Gerenciador de tarefas e produtividade com fluxo completo de cadastro, login e persistência local.</p>
+          <div class="tags">
+            <span class="tag">CRUD</span>
+            <span class="tag">Tailwind CSS</span>
+            <span class="tag">Auth Local</span>
+          </div>
         </div>
         <a class="btn" href="./to-do-app/">Abrir Aplicação</a>
-      </div>
+      </article>
 
-      <div class="card">
+      <article class="card">
         <div>
-          <h2>🕹️ Jogo Atari</h2>
-          <p>Jogo clássico interativo desenvolvido diretamente no navegador.</p>
+          <div class="card-icon">🕹️</div>
+          <h2>Asteroid Blaster</h2>
+          <p>Jogo clássico arcade estilo Atari com queda vertical de obstáculos, aumento gradual de velocidade e score.</p>
+          <div class="tags">
+            <span class="tag">HTML5 Canvas</span>
+            <span class="tag">Game Loop</span>
+            <span class="tag">Arcade</span>
+          </div>
         </div>
         <a class="btn" href="./Jogo-Atari/">Jogar Agora</a>
-      </div>
-    </div>
+      </article>
+    </main>
   </div>
+
+  <footer>
+    <p>Desenvolvido por <a href="https://github.com" target="_blank" rel="noopener">CRIS-SYSTEM</a> • Publicado via GitHub Pages</p>
+  </footer>
 </body>
 </html>
