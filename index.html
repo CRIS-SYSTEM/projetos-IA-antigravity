@@ -3,57 +3,51 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Laboratório de Aplicações com IA — Antigravity</title>
+  <title>Laboratório de Aplicações — Antigravity</title>
   <style>
     :root {
-      --bg: #f5f5f7;
-      --surface: #ffffff;
-      --text: #1d1d1f;
-      --muted: #6e6e73;
-      --primary: #0066cc;
-      --primary-hover: #0052a3;
-      --border: #e5e5ea;
-      --tag-bg: #eef2ff;
-      --tag-text: #1d4ed8;
+      --bg-navy: #0a0f2c;
+      --bg-purple: #1e1346;
+      --bg-lilac: #2e1d6b;
+      --surface: rgba(255, 255, 255, 0.06);
+      --surface-hover: rgba(255, 255, 255, 0.11);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --lilac: #c084fc;
+      --purple-btn: #7c3aed;
+      --purple-btn-hover: #9333ea;
+      --border: rgba(192, 132, 252, 0.25);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      background: linear-gradient(135deg, var(--bg-navy) 0%, var(--bg-purple) 55%, var(--bg-lilac) 100%);
       color: var(--text);
-      padding: 40px 20px;
+      padding: 44px 20px;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
     .container { max-width: 1020px; margin: 0 auto; width: 100%; }
-    header {
-      text-align: center;
-      margin-bottom: 44px;
-    }
+    header { text-align: center; margin-bottom: 44px; }
     .badge-top {
       display: inline-block;
-      background: #e0f2fe;
-      color: #0369a1;
+      background: rgba(192, 132, 252, 0.16);
+      color: var(--lilac);
+      border: 1px solid rgba(192, 132, 252, 0.35);
       font-size: 0.8rem;
       font-weight: 600;
-      padding: 5px 12px;
+      padding: 5px 14px;
       border-radius: 999px;
-      margin-bottom: 12px;
-      letter-spacing: 0.3px;
+      margin-bottom: 14px;
     }
-    h1 {
-      font-size: 2.2rem;
-      font-weight: 700;
-      letter-spacing: -0.5px;
-      margin-bottom: 10px;
-    }
+    h1 { font-size: 2.2rem; font-weight: 700; margin-bottom: 10px; }
     p.subtitle {
       color: var(--muted);
       font-size: 1.05rem;
       max-width: 640px;
-      margin: 0 auto 20px auto;
+      margin: 0 auto 22px auto;
       line-height: 1.5;
     }
     .repo-link {
@@ -64,16 +58,17 @@
       background: var(--surface);
       border: 1px solid var(--border);
       text-decoration: none;
-      padding: 8px 16px;
+      padding: 9px 18px;
       border-radius: 999px;
       font-size: 0.9rem;
       font-weight: 500;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+      backdrop-filter: blur(8px);
       transition: all 0.2s ease;
     }
     .repo-link:hover {
-      border-color: var(--primary);
-      color: var(--primary);
+      background: var(--surface-hover);
+      border-color: var(--lilac);
+      color: var(--lilac);
     }
     .grid {
       display: grid;
@@ -88,37 +83,27 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.04);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 24px rgba(5, 8, 28, 0.35);
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
     }
     .card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+      background: var(--surface-hover);
+      border-color: var(--lilac);
     }
-    .card-icon {
-      font-size: 2rem;
-      margin-bottom: 12px;
-    }
-    .card h2 {
-      font-size: 1.2rem;
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
+    .card-icon { font-size: 2rem; margin-bottom: 12px; }
+    .card h2 { font-size: 1.2rem; font-weight: 600; margin-bottom: 8px; }
     .card p {
       color: var(--muted);
       font-size: 0.92rem;
       margin-bottom: 16px;
       line-height: 1.45;
     }
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 20px;
-    }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
     .tag {
-      background: var(--tag-bg);
-      color: var(--tag-text);
+      background: rgba(192, 132, 252, 0.15);
+      color: #e9d5ff;
       font-size: 0.75rem;
       font-weight: 600;
       padding: 3px 8px;
@@ -127,26 +112,23 @@
     .btn {
       display: block;
       text-align: center;
-      background: var(--primary);
+      background: linear-gradient(90deg, var(--purple-btn), var(--purple-btn-hover));
       color: #fff;
       text-decoration: none;
       padding: 11px 16px;
       border-radius: 10px;
       font-weight: 600;
       font-size: 0.92rem;
-      transition: background 0.2s ease;
+      transition: opacity 0.2s ease;
     }
-    .btn:hover { background: var(--primary-hover); }
+    .btn:hover { opacity: 0.9; }
     footer {
       text-align: center;
       margin-top: 56px;
       color: var(--muted);
       font-size: 0.85rem;
     }
-    footer a {
-      color: var(--primary);
-      text-decoration: none;
-    }
+    footer a { color: var(--lilac); text-decoration: none; }
   </style>
 </head>
 <body>
@@ -155,7 +137,7 @@
       <span class="badge-top">Engenharia de Prompt & Agentes IA</span>
       <h1>🤖 Laboratório de Aplicações — Antigravity</h1>
       <p class="subtitle">
-        Coleção de aplicações web e jogos interativos idealizados, arquitetados e construídos integralmente por meio de prompts na plataforma Antigravity.
+        Coleção de aplicações web e jogos interativos construídos por meio de prompts na plataforma Antigravity.
       </p>
       <a class="repo-link" href="https://github.com" target="_blank" rel="noopener">
         📂 Ver Código-Fonte no GitHub
